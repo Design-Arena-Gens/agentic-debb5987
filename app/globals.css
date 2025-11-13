@@ -1,0 +1,55 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-inter), system-ui, -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.font-outfit {
+  font-family: var(--font-outfit), "Inter", system-ui, sans-serif;
+}
+
+.grid-backdrop {
+  background-image: radial-gradient(
+      circle at 20% 20%,
+      rgba(99, 102, 241, 0.15),
+      transparent 55%
+    ),
+    radial-gradient(
+      circle at 80% 0%,
+      rgba(236, 72, 153, 0.12),
+      transparent 50%
+    ),
+    linear-gradient(120deg, rgba(14, 165, 233, 0.18), transparent),
+    linear-gradient(300deg, rgba(59, 130, 246, 0.15), transparent);
+  position: relative;
+}
+
+.grid-backdrop::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: var(--background-grid, theme("backgroundImage.grid-pattern"));
+  background-size: 24px 24px;
+  mask-image: radial-gradient(circle at center, rgba(0, 0, 0, 0.65), transparent);
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.section-wrapper {
+  @apply mx-auto max-w-6xl px-6;
+}
+
+.card {
+  @apply rounded-3xl border border-slate-800/80 bg-slate-900/60 p-6 backdrop-blur transition hover:border-primary-500/80 hover:bg-slate-900/80;
+}
